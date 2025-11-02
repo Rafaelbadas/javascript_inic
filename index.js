@@ -30,7 +30,7 @@ const listarMetas = async () => {
         m.checked = false
     })
 
-    if(respostas.length == 0){
+    if (respostas.length == 0) {
         console.log("Nenhuma está selecionada!")
         return
     }
@@ -51,7 +51,7 @@ const metasRealizadas = async () => {
         return meta.checked
     })
 
-    if(realizadas.length ==0){
+    if (realizadas.length == 0) {
         console.log("Ñ existem metas realizadas!")
         return
     }
@@ -59,6 +59,22 @@ const metasRealizadas = async () => {
     await select({
         message: "Metas realizadas",
         choices: [...realizadas]
+    })
+}
+
+const metasAbertas = async () => {
+    const abertas = metas.filter((meta) => {
+        return !meta.checked
+    })
+
+    if(abertas.length == 0) {
+        console.log("Ñ existem metas abertas!")
+        return
+    }
+
+    await select({
+        message: "Metas abertas " + abertas.length,
+        choices: [...metas]
     })
 }
 
@@ -81,6 +97,10 @@ const start = async () => {
                     value: "realizadas"
                 },
                 {
+                    name: "Metas abertas",
+                    value: "abertas"
+                },
+                {
                     name: "Sair",
                     value: "sair"
                 }
@@ -98,6 +118,9 @@ const start = async () => {
                 break
             case "realizadas":
                 await metasRealizadas()
+                break
+            case "abertas":
+                await metasAbertas()
                 break
             case "sair":
                 return
